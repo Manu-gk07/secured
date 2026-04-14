@@ -7,9 +7,12 @@
 
 INCLUDE_PATH = ./include/
 CFLAGS = -I$(INCLUDE_PATH) -g -Wall
+CC = clang
 NAME =  libhashtable.a
 EXE = a.out
 COMMIT ?=
+
+VPATH = src/
 
 SRC	= main.c \
 	dump.c \
@@ -19,15 +22,16 @@ SRC	= main.c \
 	lib.c \
 	mini_printf.c
 
-
-OBJ = $(SRC:.c=.o)
+OBJ = $(addprefix src/,$(SRC:.c=.o))
 
 all: $(NAME)
-	clang *.o
 
 $(NAME): $(OBJ)
 	ar rc $(NAME) $(OBJ)
 	ranlib $(NAME)
+
+src/%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 push: fclean
 	git add .
